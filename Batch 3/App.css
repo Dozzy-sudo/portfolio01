@@ -1,0 +1,139 @@
+.App {
+  min-height: 100vh;
+  background: #050b14;
+}
+
+.font-pirate {
+  font-family: \"Pirata One\", \"Cinzel\", serif;
+  letter-spacing: 0.02em;
+}
+
+.font-cinzel {
+  font-family: \"Cinzel\", \"Georgia\", serif;
+}
+
+/* Particles floating */
+.op-particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #e8d5a7;
+  opacity: 0.6;
+  box-shadow: 0 0 8px rgba(232, 213, 167, 0.8);
+  animation: op-float linear infinite;
+}
+
+@keyframes op-float {
+  0% {
+    transform: translateY(0) translateX(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-120vh) translateX(30px);
+    opacity: 0;
+  }
+}
+
+/* Wave motion */
+.op-wave-move {
+  animation: op-wave-scroll 14s linear infinite;
+}
+.op-wave-move-slow {
+  animation: op-wave-scroll 22s linear infinite reverse;
+}
+@keyframes op-wave-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Drifting ship */
+.op-ship-drift {
+  position: absolute;
+  left: -20%;
+  animation: op-ship-move 28s linear infinite;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.6));
+}
+@keyframes op-ship-move {
+  0% {
+    transform: translateX(0) translateY(0) rotate(-1deg);
+  }
+  50% {
+    transform: translateX(60vw) translateY(-6px) rotate(1deg);
+  }
+  100% {
+    transform: translateX(130vw) translateY(0) rotate(-1deg);
+  }
+}
+
+/* Compass spin */
+.op-compass-spin {
+  animation: op-spin 18s linear infinite;
+}
+.op-compass-spin-slow {
+  animation: op-spin 40s linear infinite;
+}
+.op-compass-needle {
+  transform-origin: 90px 90px;
+  animation: op-needle 6s ease-in-out infinite;
+}
+@keyframes op-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes op-needle {
+  0%,
+  100% {
+    transform: rotate(-6deg);
+  }
+  50% {
+    transform: rotate(8deg);
+  }
+}
+
+/* Parchment texture effect on bounty cards */
+.op-parchment {
+  background-image:
+    radial-gradient(ellipse at top left, rgba(139, 26, 26, 0.12) 0%, transparent 40%),
+    radial-gradient(ellipse at bottom right, rgba(42, 24, 16, 0.18) 0%, transparent 45%),
+    linear-gradient(135deg, #efe0b8 0%, #e8d5a7 40%, #d9c190 100%);
+}
+
+/* Pirate mode body tweak */
+body.pirate-mode {
+  filter: saturate(1.15) contrast(1.02);
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Selection */
+::selection {
+  background: #ff6b35;
+  color: #0a1628;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #050b14;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(#8b1a1a, #e8b73b);
+  border-radius: 4px;
+}
